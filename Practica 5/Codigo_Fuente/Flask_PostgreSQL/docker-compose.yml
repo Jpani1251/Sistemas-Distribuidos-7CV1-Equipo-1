@@ -1,0 +1,33 @@
+services:
+  web:
+    build: .
+    image: practica-flask:v1
+    container_name: servidor-flask
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_NAME: practica_db
+      DB_USER: practica_user
+      DB_PASSWORD: practica123
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: servidor-postgres
+    environment:
+      POSTGRES_DB: practica_db
+      POSTGRES_USER: practica_user
+      POSTGRES_PASSWORD: practica123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U practica_user -d practica_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

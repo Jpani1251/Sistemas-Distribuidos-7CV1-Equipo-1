@@ -1,0 +1,9 @@
+FROM golang:alpine
+
+WORKDIR /app
+
+COPY main.go .
+
+RUN CGO_ENABLED=0 go build -o programa main.go
+
+CMD ["./programa"]
